@@ -18,7 +18,8 @@
 | Bluetooth | BCM20702B0 实际 Magic Trackpad 2 配对、冷启动恢复 |
 | Wi-Fi | BCM4360，WPA2/WPA3 实际连接；WPA3 局域网双向约 458/462 Mbps |
 | 板载模拟声卡 | 原生 USB Audio + ALSA；6ch/48kHz 实际 PCM，Quadraphonic 四声道独立输出，60秒监测通过 |
-| AirDrop/Continuity | 未完成，不能凭系统显示支持就判定可用 |
+| AirDrop | 选择性 VMHide（bluetoothd + sharingd）；AWDL active，双向发现与文件传输通过，未登录 Apple 账户 |
+| 其它 Continuity / Apple 账户 | 尚未验收 |
 
 ## 按部件阅读
 
@@ -33,6 +34,7 @@
 - [板载多声道模拟音频](docs/onboard-audio.md)
 - [Bluetooth 虚拟机检测](docs/bluetooth.md)
 - [Broadcom Wi-Fi 认证崩溃](docs/broadcom-wifi.md)
+- [AirDrop：选择性 VMM 检测修复](docs/airdrop.md)
 - [虚拟 SATA/AHCI 启动超时](docs/storage-and-ahci.md)
 - [各组件相互影响及排障顺序](docs/component-interactions.md)
 - [已知缺陷及适用边界](docs/known-limitations.md)
