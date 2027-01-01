@@ -17,7 +17,8 @@
 | USB | ASMedia 整控制器 + Intel USB 端口转发 |
 | Bluetooth | BCM20702B0 实际 Magic Trackpad 2 配对、冷启动恢复 |
 | Wi-Fi | BCM4360，WPA2/WPA3 实际连接；WPA3 局域网双向约 458/462 Mbps |
-| 板载模拟声卡、AirDrop/Continuity | 未完成，不能凭系统显示支持就判定可用 |
+| 板载模拟声卡 | 原生 USB Audio + ALSA；6ch/48kHz 实际 PCM，Quadraphonic 四声道独立输出，60秒监测通过 |
+| AirDrop/Continuity | 未完成，不能凭系统显示支持就判定可用 |
 
 ## 按部件阅读
 
@@ -29,6 +30,7 @@
 - [VideoToolbox 与 OBS](docs/videotoolbox.md)
 - [AppleSMC 关机自递归](docs/shutdown-and-applesmc.md)
 - [USB 直通及映射](docs/usb-passthrough.md)
+- [板载多声道模拟音频](docs/onboard-audio.md)
 - [Bluetooth 虚拟机检测](docs/bluetooth.md)
 - [Broadcom Wi-Fi 认证崩溃](docs/broadcom-wifi.md)
 - [虚拟 SATA/AHCI 启动超时](docs/storage-and-ahci.md)
