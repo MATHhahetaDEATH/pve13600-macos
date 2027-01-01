@@ -1,4 +1,4 @@
-# Fenvi T919 Bluetooth：仅修复 bluetoothd 的 VMM 检测
+# Fenvi T919 Bluetooth：选择性修复 bluetoothd 的 VMM 检测
 
 ## 现象
 
@@ -24,4 +24,4 @@ kmutil showloaded | grep -Ei 'VMHide|BlueTool'
 system_profiler SPBluetoothDataType
 ```
 
-公开输出前去除设备 MAC/名称等信息。不等同于蓝牙音频、AirDrop、Auto Unlock、Handoff 或睡眠唤醒均通过。回退新加 kext/对应 plist，保留 SMC 和 PCI 修复。
+公开输出前去除设备 MAC/名称等信息。不等同于蓝牙音频、Auto Unlock、Handoff 或睡眠唤醒均通过。随后仅扩展相同 handler 至 sharingd，独立验证了 [AirDrop 双向传输](airdrop.md)，仍保留全局 VMM。回退新加 kext/对应 plist，保留 SMC 和 PCI 修复。
