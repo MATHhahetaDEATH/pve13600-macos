@@ -33,3 +33,7 @@ done
 曾观察 ASMedia D0→D3 后 KVM Bad address；试用单 VM -set device.hostpci1.x-no-mmap=on，之后将它放到 pci.2，见 [PCI 隔离](pci-topology.md)。不是对所有 USB 控制器默认应有的配置。
 
 已验证后板/前面板部分 USB2/3 设备、键鼠、USB 麦克风以及 Magic Trackpad。外接 hub 曾不稳定；某 USB-C 扩展坞未能正常枚举。全端口长期、高速存储压力和所有设备兼容性未验收。
+
+## 模拟 USB Audio 实例
+
+多声道 QEMU USB Audio 自动挂到模拟 Hub 时，QEMU 有设备而 macOS 只见 Hub；移到已有 USB2 xHCI 的空闲 Port 4 直连后原生 AppleUSBAudio 正常识别和播放。这个端口必须确认未被实际 USB 设备使用。见 [板载音频](onboard-audio.md)。
