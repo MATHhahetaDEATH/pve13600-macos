@@ -30,4 +30,4 @@ RSNSupplicant::installPTK
 
 定制 hook installed 后，WPA2、WPA3 Personal 实际连接成功、绑定 Wi-Fi 接口 ping 网关 0% loss。WPA3 802.11ac 5GHz/80MHz，单次 128MiB HTTP TCP 下/上传约457.9/461.9 Mbps（通过绑定接口及 en1 字节计数确认，不混入 Ethernet）。手动断开重连正常；一个已保存网络 Auto-Join 失败，另一个可以自动连接，未分离频段、安全协议或 scan ABI 的影响。禁止将一个网络的失败推广为所有 WPA3/Auto-Join 不支持。
 
-AirDrop/AWDL/Continuity、长期无线压力及全部 offload 功能尚未验证。Wi-Fi panic 与 [AHCI 超时](storage-and-ahci.md) 独立：前者全 vCPU 自旋、内核 panic，后者磁盘中断/复位异常。保留已验证的无线配置，先恢复系统稳定再调查其它功能。
+后续保持无线驱动及 boot-arg 不变，只扩展 VMHide 至 sharingd 后，[AWDL active 及 AirDrop 双向传输](airdrop.md) 已独立验证。其它 Continuity、长期无线压力及全部 offload 功能尚未验证。Wi-Fi panic 与 [AHCI 超时](storage-and-ahci.md) 独立：前者全 vCPU 自旋、内核 panic，后者磁盘中断/复位异常。保留已验证的无线配置，先恢复系统稳定再调查其它功能。
