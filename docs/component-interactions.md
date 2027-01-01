@@ -19,6 +19,8 @@ flowchart TD
   GVA["unfairgva=4"] --> H264["H.264 实际硬编"]
   SMC["QEMU SMC + VirtualSMC"] --> RECUR["AppleSMC 回调自递归"]
   VMM["bluetoothd 虚拟机检测"] --> BT["不初始化蓝牙硬件"]
+  SHARE["sharingd 虚拟机检测（疑似阻断）"] -.-> AWDL["AWDL inactive / 无法互相发现"]
+  SEL["仅扩展 VMHide 至 sharingd"] --> AIR["AWDL active / AirDrop 双向传输"]
   PME["VFIO 屏蔽 PME"] --> WLAN["WOWL/ARM offload 不一致"]
   WLAN --> PANIC["Wi-Fi 密钥安装 panic"]
   HUB["USB Audio 自动挂至模拟 Hub"] --> NOAUD["guest 不枚举声卡"]
@@ -40,6 +42,7 @@ flowchart TD
 | Ethernet reset 后无 IPv4 | VirtIO backend 状态和桥隔离 | DNS |
 | Metal 分数低、HiDPI 卡顿 | 完整物理 PCIe 链路和实际 H2D/D2H | 显示分辨率不合理 |
 | 声卡可枚举但无声 | 主机 Master、实际 PCM 状态/指针、物理输出 | 驱动肯定损坏 |
+| AirDrop 显示 Supported 但无法发现 | AWDL 状态、sharingd、选择性 VMM 对照 | 必须登录 Apple 账户或更换 Wi-Fi 驱动 |
 | 多声道后置无声 | 逐通道映射、guest/ALSA 实际格式 | 硬件不支持 |
 | 只有 HW encoder 列表 | VT 强制硬件、session 属性及帧回调 | 已启用硬编 |
 
@@ -50,7 +53,7 @@ flowchart TD
 - GPU pcie=1 时同步修改 EFI 路径；关闭本 VM ACPI bridge hotplug。不要直接把 USB、Wi-Fi 一并改成 pcie=1。
 - H.264 媒体路径在 GPU 性能稳定之后才独立增加 unfairgva=4；不保留无收益的 -radcodec。
 - 板载 HDA 保留宿主驱动，USB Audio 接已验证 USB2 xHCI 空闲端口，ALSA 后端关闭 mixing-engine 与 fixed-settings；不改变全局 PCI、EFI 或其它 USB 位置。见 [音频](onboard-audio.md)。
-- Bluetooth-only VMHide 保留全局 VMM；BCM4360 noarmol 仅处理特定驱动能力路径。
+- VMHide 仅对 bluetoothd 和 sharingd 改写 VMM 查询，保留全局 VMM；BCM4360 noarmol 仅处理特定驱动能力路径。见 [AirDrop](airdrop.md)。
 - 不将某一功能的修复推断为其它功能已完成；每次只改一个逻辑变量，用停止态备份和实测结果决定是否保留。
 
 验证顺序推荐：宿主 VFIO/IOMMU → guest PCI 枚举 → 驱动匹配 → 物理链路及性能 → 媒体或无线端到端 → 正常启动和关闭。保留其它 VM 的运行环境，不通过全局参数替代单 VM 配置。
