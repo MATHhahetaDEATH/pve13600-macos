@@ -48,3 +48,7 @@ kmutil showloaded | grep VMHide
 - [VMHide 上游](https://github.com/Carnations-Botanica/VMHide)
 - [SimpleBCM 上游及 AWDL 参数说明](https://github.com/laobamac/SimpleBCM)
 - [Apple AirDrop 使用说明](https://support.apple.com/en-au/guide/mac-help/mh35868/26/mac/26)
+
+## 2027-01-02 后续验收
+
+上述为 2027-01-01 未登录账户的独立历史实验。后续新身份、主账户登录、同账户 AirDrop 与 Universal Clipboard 实测通过；Handoff 正常显示、Universal Control 基本可用。保留原无线分支与全局 VMM=1；账户阶段的证据、回归与限制见 [Apple Account 与 Continuity 实测](apple-account-and-continuity.md)。
