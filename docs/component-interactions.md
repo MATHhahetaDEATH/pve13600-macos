@@ -53,7 +53,7 @@ flowchart TD
 - GPU pcie=1 时同步修改 EFI 路径；关闭本 VM ACPI bridge hotplug。不要直接把 USB、Wi-Fi 一并改成 pcie=1。
 - H.264 媒体路径在 GPU 性能稳定之后才独立增加 unfairgva=4；不保留无收益的 -radcodec。
 - 板载 HDA 保留宿主驱动，USB Audio 接已验证 USB2 xHCI 空闲端口，ALSA 后端关闭 mixing-engine 与 fixed-settings；不改变全局 PCI、EFI 或其它 USB 位置。见 [音频](onboard-audio.md)。
-- VMHide 仅对 bluetoothd 和 sharingd 改写 VMM 查询，保留全局 VMM；BCM4360 noarmol 仅处理特定驱动能力路径。见 [AirDrop](airdrop.md)。
+- 2027-01-01 AirDrop 阶段 VMHide 仅对 bluetoothd 和 sharingd 改写 VMM 查询；2027-01-02 账户阶段进一步进行局部受控实验，保留原无线分支与全局 VMM=1；BCM4360 noarmol 仅处理特定驱动能力路径。见 [AirDrop](airdrop.md) 与 [Apple Account 和 Continuity](apple-account-and-continuity.md)。
 - 不将某一功能的修复推断为其它功能已完成；每次只改一个逻辑变量，用停止态备份和实测结果决定是否保留。
 
 验证顺序推荐：宿主 VFIO/IOMMU → guest PCI 枚举 → 驱动匹配 → 物理链路及性能 → 媒体或无线端到端 → 正常启动和关闭。保留其它 VM 的运行环境，不通过全局参数替代单 VM 配置。
