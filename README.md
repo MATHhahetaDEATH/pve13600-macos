@@ -2,7 +2,7 @@
 
 在 Intel Core i5-13600KF / ASUS TUF GAMING B660M-PLUS D4 / Sapphire RX 6650 XT 上构建 Proxmox VE macOS 虚拟机的经验分享。本文档以实际故障、证据、修复和验收为主，**不是通用一键安装教程，也不提供可直接覆盖的 EFI**。
 
-测试基线：PVE 9.3.1、Linux 7.0.14-36-pve、QEMU 11.1.3、macOS Tahoe 26.7.5 (25G450)、OpenCore 1.0.6、SIP enabled。记录截止 2027-01-01；后续功能持续补充。
+测试基线：PVE 9.3.1、Linux 7.0.14-36-pve、QEMU 11.1.3、macOS Tahoe 26.7.5 (25G450)、OpenCore 1.0.6、SIP enabled。记录截止 2027-01-02；后续功能持续补充。
 
 ## 已验证的阶段成果
 
@@ -13,13 +13,14 @@
 | Metal 传输 | 主机→显存 13.14、反向 14.24 GB/s；256 MiB 字节一致 |
 | VideoToolbox | H.264 / HEVC / HEVC Main10 4K60 硬解通过；H.264 4K60 硬编通过；HEVC 硬编尚失败 |
 | OBS | HiDPI 捕获严重掉帧消失；短录像实际 H.264 硬编确认 |
-| 启停 | PCI 隔离后 5+5、GPU 拓扑修复后 5+5、最终媒体配置 2+2 次通过 |
+| 启停 | PCI 隔离后 5+5、GPU 拓扑修复后 5+5、最终媒体配置 2+2、身份与账户阶段 2+2 次通过 |
 | USB | ASMedia 整控制器 + Intel USB 端口转发 |
 | Bluetooth | BCM20702B0 实际 Magic Trackpad 2 配对、冷启动恢复 |
 | Wi-Fi | BCM4360，WPA2/WPA3 实际连接；WPA3 局域网双向约 458/462 Mbps |
 | 板载模拟声卡 | 原生 USB Audio + ALSA；6ch/48kHz 实际 PCM，Quadraphonic 四声道独立输出，60秒监测通过 |
 | AirDrop | 选择性 VMHide（bluetoothd + sharingd）；AWDL active，双向发现与文件传输通过，未登录 Apple 账户 |
-| 其它 Continuity / Apple 账户 | 尚未验收 |
+| Apple Account / iCloud | 独立 iMac19,1 身份；主账户登录、App Store 下载已购应用、iCloud Drive 实测；跨重启保持 |
+| 其它 Continuity | 同账户 AirDrop、Universal Clipboard 实测；Handoff 正常显示，Universal Control 基本可用；其它功能未逐项验收 |
 
 ## 按部件阅读
 
@@ -35,6 +36,7 @@
 - [Bluetooth 虚拟机检测](docs/bluetooth.md)
 - [Broadcom Wi-Fi 认证崩溃](docs/broadcom-wifi.md)
 - [AirDrop：选择性 VMM 检测修复](docs/airdrop.md)
+- [Apple Account 与 Continuity 实测](docs/apple-account-and-continuity.md)
 - [虚拟 SATA/AHCI 启动超时](docs/storage-and-ahci.md)
 - [各组件相互影响及排障顺序](docs/component-interactions.md)
 - [已知缺陷及适用边界](docs/known-limitations.md)
